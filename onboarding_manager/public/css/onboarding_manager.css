@@ -1,0 +1,208 @@
+/* Onboarding Manager Custom Styles */
+
+/* Health Score Indicators */
+.health-green {
+    background-color: #28a745 !important;
+    color: white !important;
+}
+
+.health-yellow {
+    background-color: #ffc107 !important;
+    color: black !important;
+}
+
+.health-red {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+
+/* Priority Badges */
+.priority-critical {
+    background-color: #dc3545;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.priority-high {
+    background-color: #fd7e14;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.priority-medium {
+    background-color: #ffc107;
+    color: black;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.priority-low {
+    background-color: #28a745;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Stage Timeline */
+.stage-timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin: 15px 0;
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    border-radius: 8px;
+}
+
+.stage-timeline .stage-item {
+    text-align: center;
+    flex: 1;
+    position: relative;
+}
+
+.stage-timeline .stage-item::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background: #dee2e6;
+}
+
+.stage-timeline .stage-item:last-child::after {
+    display: none;
+}
+
+.stage-timeline .stage-item.completed::after {
+    background: #28a745;
+}
+
+.stage-timeline .stage-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    background: #e9ecef;
+    color: #6c757d;
+    position: relative;
+    z-index: 1;
+}
+
+.stage-timeline .stage-item.completed .stage-dot {
+    background: #28a745;
+    color: white;
+}
+
+.stage-timeline .stage-item.current .stage-dot {
+    background: #007bff;
+    color: white;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.25);
+}
+
+/* Progress Bar */
+.onboarding-progress {
+    height: 25px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #e9ecef;
+}
+
+.onboarding-progress .progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: width 0.3s ease;
+}
+
+/* SLA Timer */
+.sla-timer {
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.sla-timer.warning {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.sla-timer.danger {
+    background: #f8d7da;
+    color: #721c24;
+    animation: pulse 1s infinite;
+}
+
+.sla-timer.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Dashboard Cards */
+.onboarding-kpi-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+}
+
+.onboarding-kpi-card .kpi-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.onboarding-kpi-card .kpi-label {
+    color: #6c757d;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.onboarding-kpi-card.success {
+    border-left: 4px solid #28a745;
+}
+
+.onboarding-kpi-card.warning {
+    border-left: 4px solid #ffc107;
+}
+
+.onboarding-kpi-card.danger {
+    border-left: 4px solid #dc3545;
+}
+
+/* Ticket List Styling */
+.ticket-row.critical {
+    border-left: 4px solid #dc3545;
+}
+
+.ticket-row.high {
+    border-left: 4px solid #fd7e14;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .stage-timeline {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .stage-timeline .stage-item::after {
+        display: none;
+    }
+}

@@ -1,0 +1,81 @@
+{
+    "name": "Onboarding",
+    "creation": "2024-01-01 00:00:00.000000",
+    "modified": "2024-01-01 00:00:00.000000",
+    "modified_by": "Administrator",
+    "owner": "Administrator",
+    "docstatus": 0,
+    "charts": [
+        {
+            "chart_name": "Onboarding Funnel",
+            "chart_type": "Group By",
+            "document_type": "Customer Onboarding",
+            "group_by_type": "Count",
+            "group_by_based_on": "onboarding_stage",
+            "number_of_groups": 6,
+            "chart_type": "Bar",
+            "color": "#7575ff"
+        },
+        {
+            "chart_name": "Health Score Distribution",
+            "chart_type": "Group By",
+            "document_type": "Customer Onboarding",
+            "group_by_type": "Count",
+            "group_by_based_on": "customer_health_score",
+            "number_of_groups": 3,
+            "chart_type": "Pie"
+        }
+    ],
+    "shortcuts": [
+        {
+            "type": "DocType",
+            "link_to": "Customer Onboarding",
+            "label": "Active Onboardings"
+        },
+        {
+            "type": "DocType",
+            "link_to": "Support Ticket",
+            "label": "Support Tickets"
+        },
+        {
+            "type": "Report",
+            "link_to": "At Risk Customers",
+            "label": "At Risk Customers"
+        }
+    ],
+    "cards": [
+        {
+            "card_name": "Active Onboardings",
+            "document_type": "Customer Onboarding",
+            "filters_json": "{\"onboarding_stage\": [\"not in\", [\"Go-Live\"]]}",
+            "function": "Count",
+            "stats_function": "Count",
+            "show_percentage_stats": 0
+        },
+        {
+            "card_name": "Completed This Month",
+            "document_type": "Customer Onboarding",
+            "filters_json": "{\"onboarding_stage\": \"Go-Live\"}",
+            "function": "Count",
+            "stats_function": "Count",
+            "show_percentage_stats": 0
+        },
+        {
+            "card_name": "Open Tickets",
+            "document_type": "Support Ticket",
+            "filters_json": "{\"status\": [\"in\", [\"Open\", \"In Progress\"]]}",
+            "function": "Count",
+            "stats_function": "Count",
+            "show_percentage_stats": 0
+        },
+        {
+            "card_name": "SLA Breached",
+            "document_type": "Support Ticket",
+            "filters_json": "{\"sla_resolution_breached\": 1}",
+            "function": "Count",
+            "stats_function": "Count",
+            "show_percentage_stats": 0
+        }
+    ],
+    "doctype": "Workspace"
+}

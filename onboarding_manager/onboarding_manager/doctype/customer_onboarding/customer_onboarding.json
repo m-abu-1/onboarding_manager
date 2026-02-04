@@ -1,0 +1,217 @@
+{
+    "actions": [],
+    "allow_rename": 1,
+    "autoname": "format:OB-{customer_name}-{####}",
+    "creation": "2024-01-01 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "customer_section",
+        "customer_name",
+        "customer_company",
+        "column_break_1",
+        "assigned_consultant",
+        "onboarding_stage",
+        "customer_health_score",
+        "dates_section",
+        "start_date",
+        "expected_golive_date",
+        "column_break_2",
+        "actual_golive_date",
+        "days_in_current_stage",
+        "total_onboarding_days",
+        "blockers_section",
+        "current_blockers",
+        "checklist_section",
+        "onboarding_checklist",
+        "metrics_section",
+        "checklist_completion_percent",
+        "column_break_3",
+        "stage_history"
+    ],
+    "fields": [
+        {
+            "fieldname": "customer_section",
+            "fieldtype": "Section Break",
+            "label": "Customer Information"
+        },
+        {
+            "fieldname": "customer_name",
+            "fieldtype": "Link",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Customer",
+            "options": "Customer",
+            "reqd": 1
+        },
+        {
+            "fieldname": "customer_company",
+            "fieldtype": "Data",
+            "label": "Company Name",
+            "read_only": 1,
+            "fetch_from": "customer_name.customer_name"
+        },
+        {
+            "fieldname": "column_break_1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "assigned_consultant",
+            "fieldtype": "Link",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Assigned Consultant",
+            "options": "User"
+        },
+        {
+            "default": "New Lead",
+            "fieldname": "onboarding_stage",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Onboarding Stage",
+            "options": "New Lead\nDocuments Collected\nSystem Setup\nTraining Scheduled\nTraining Complete\nGo-Live",
+            "reqd": 1
+        },
+        {
+            "default": "Green",
+            "fieldname": "customer_health_score",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Health Score",
+            "options": "Green\nYellow\nRed",
+            "read_only": 1
+        },
+        {
+            "fieldname": "dates_section",
+            "fieldtype": "Section Break",
+            "label": "Timeline"
+        },
+        {
+            "default": "Today",
+            "fieldname": "start_date",
+            "fieldtype": "Date",
+            "label": "Start Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "expected_golive_date",
+            "fieldtype": "Date",
+            "label": "Expected Go-Live Date"
+        },
+        {
+            "fieldname": "column_break_2",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "actual_golive_date",
+            "fieldtype": "Date",
+            "label": "Actual Go-Live Date"
+        },
+        {
+            "fieldname": "days_in_current_stage",
+            "fieldtype": "Int",
+            "label": "Days in Current Stage",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_onboarding_days",
+            "fieldtype": "Int",
+            "label": "Total Onboarding Days",
+            "read_only": 1
+        },
+        {
+            "fieldname": "blockers_section",
+            "fieldtype": "Section Break",
+            "label": "Current Blockers"
+        },
+        {
+            "fieldname": "current_blockers",
+            "fieldtype": "Small Text",
+            "label": "Blockers Description"
+        },
+        {
+            "fieldname": "checklist_section",
+            "fieldtype": "Section Break",
+            "label": "Onboarding Checklist"
+        },
+        {
+            "fieldname": "onboarding_checklist",
+            "fieldtype": "Table",
+            "label": "Checklist Items",
+            "options": "Onboarding Checklist Item"
+        },
+        {
+            "fieldname": "metrics_section",
+            "fieldtype": "Section Break",
+            "label": "Metrics"
+        },
+        {
+            "fieldname": "checklist_completion_percent",
+            "fieldtype": "Percent",
+            "label": "Checklist Completion %",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_3",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "stage_history",
+            "fieldtype": "Small Text",
+            "label": "Stage History (JSON)",
+            "read_only": 1,
+            "hidden": 1
+        }
+    ],
+    "index_web_pages_for_search": 1,
+    "links": [],
+    "modified": "2024-01-01 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "Onboarding Manager",
+    "name": "Customer Onboarding",
+    "naming_rule": "Expression",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "create": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "Onboarding Consultant",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "Onboarding Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1
+}

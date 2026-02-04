@@ -1,0 +1,272 @@
+{
+    "actions": [],
+    "allow_rename": 0,
+    "autoname": "format:TICK-{YYYY}-{#####}",
+    "creation": "2024-01-01 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "ticket_info_section",
+        "ticket_id",
+        "customer",
+        "customer_name_display",
+        "column_break_1",
+        "issue_type",
+        "priority",
+        "status",
+        "assignment_section",
+        "assigned_to",
+        "escalated_to",
+        "column_break_2",
+        "created_on",
+        "first_response_at",
+        "resolved_at",
+        "description_section",
+        "description",
+        "resolution_notes",
+        "sla_section",
+        "sla_response_due",
+        "sla_resolution_due",
+        "column_break_3",
+        "first_response_time_hours",
+        "resolution_time_hours",
+        "sla_response_breached",
+        "sla_resolution_breached",
+        "satisfaction_section",
+        "customer_rating",
+        "customer_feedback"
+    ],
+    "fields": [
+        {
+            "fieldname": "ticket_info_section",
+            "fieldtype": "Section Break",
+            "label": "Ticket Information"
+        },
+        {
+            "fieldname": "ticket_id",
+            "fieldtype": "Data",
+            "in_list_view": 1,
+            "label": "Ticket ID",
+            "read_only": 1
+        },
+        {
+            "fieldname": "customer",
+            "fieldtype": "Link",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Customer Onboarding",
+            "options": "Customer Onboarding",
+            "reqd": 1
+        },
+        {
+            "fieldname": "customer_name_display",
+            "fieldtype": "Data",
+            "label": "Customer Name",
+            "read_only": 1,
+            "fetch_from": "customer.customer_company"
+        },
+        {
+            "fieldname": "column_break_1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "default": "Technical",
+            "fieldname": "issue_type",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Issue Type",
+            "options": "Technical\nBilling\nTraining\nFeature Request",
+            "reqd": 1
+        },
+        {
+            "default": "Medium",
+            "fieldname": "priority",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Priority",
+            "options": "Low\nMedium\nHigh\nCritical",
+            "reqd": 1
+        },
+        {
+            "default": "Open",
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Status",
+            "options": "Open\nIn Progress\nWaiting on Customer\nResolved\nClosed",
+            "reqd": 1
+        },
+        {
+            "fieldname": "assignment_section",
+            "fieldtype": "Section Break",
+            "label": "Assignment & Timeline"
+        },
+        {
+            "fieldname": "assigned_to",
+            "fieldtype": "Link",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Assigned To",
+            "options": "User"
+        },
+        {
+            "fieldname": "escalated_to",
+            "fieldtype": "Link",
+            "label": "Escalated To",
+            "options": "User"
+        },
+        {
+            "fieldname": "column_break_2",
+            "fieldtype": "Column Break"
+        },
+        {
+            "default": "Now",
+            "fieldname": "created_on",
+            "fieldtype": "Datetime",
+            "label": "Created On",
+            "read_only": 1
+        },
+        {
+            "fieldname": "first_response_at",
+            "fieldtype": "Datetime",
+            "label": "First Response At"
+        },
+        {
+            "fieldname": "resolved_at",
+            "fieldtype": "Datetime",
+            "label": "Resolved At"
+        },
+        {
+            "fieldname": "description_section",
+            "fieldtype": "Section Break",
+            "label": "Issue Details"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Text Editor",
+            "label": "Description",
+            "reqd": 1
+        },
+        {
+            "fieldname": "resolution_notes",
+            "fieldtype": "Text Editor",
+            "label": "Resolution Notes"
+        },
+        {
+            "fieldname": "sla_section",
+            "fieldtype": "Section Break",
+            "label": "SLA Tracking"
+        },
+        {
+            "fieldname": "sla_response_due",
+            "fieldtype": "Datetime",
+            "label": "Response Due By",
+            "read_only": 1
+        },
+        {
+            "fieldname": "sla_resolution_due",
+            "fieldtype": "Datetime",
+            "label": "Resolution Due By",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_3",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "first_response_time_hours",
+            "fieldtype": "Float",
+            "label": "First Response Time (Hours)",
+            "precision": "2",
+            "read_only": 1
+        },
+        {
+            "fieldname": "resolution_time_hours",
+            "fieldtype": "Float",
+            "label": "Resolution Time (Hours)",
+            "precision": "2",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "sla_response_breached",
+            "fieldtype": "Check",
+            "label": "Response SLA Breached",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "sla_resolution_breached",
+            "fieldtype": "Check",
+            "label": "Resolution SLA Breached",
+            "read_only": 1
+        },
+        {
+            "fieldname": "satisfaction_section",
+            "fieldtype": "Section Break",
+            "label": "Customer Satisfaction"
+        },
+        {
+            "fieldname": "customer_rating",
+            "fieldtype": "Rating",
+            "label": "Customer Rating"
+        },
+        {
+            "fieldname": "customer_feedback",
+            "fieldtype": "Small Text",
+            "label": "Customer Feedback"
+        }
+    ],
+    "index_web_pages_for_search": 1,
+    "links": [],
+    "modified": "2024-01-01 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "Onboarding Manager",
+    "name": "Support Ticket",
+    "naming_rule": "Expression",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "create": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "Onboarding Consultant",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "Onboarding Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1
+}

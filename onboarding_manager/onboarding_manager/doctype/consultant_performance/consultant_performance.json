@@ -1,0 +1,253 @@
+{
+    "actions": [],
+    "allow_rename": 0,
+    "autoname": "format:PERF-{consultant}-{month}",
+    "creation": "2024-01-01 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "consultant_section",
+        "consultant",
+        "consultant_name",
+        "column_break_1",
+        "month",
+        "period_start",
+        "period_end",
+        "onboarding_metrics_section",
+        "active_onboardings",
+        "completed_onboardings",
+        "column_break_2",
+        "average_onboarding_days",
+        "onboardings_on_track",
+        "onboardings_delayed",
+        "ticket_metrics_section",
+        "tickets_assigned",
+        "tickets_resolved",
+        "column_break_3",
+        "average_ticket_resolution_hours",
+        "sla_compliance_rate",
+        "satisfaction_section",
+        "customer_satisfaction_score",
+        "total_ratings_received",
+        "column_break_4",
+        "performance_rating",
+        "performance_notes"
+    ],
+    "fields": [
+        {
+            "fieldname": "consultant_section",
+            "fieldtype": "Section Break",
+            "label": "Consultant Information"
+        },
+        {
+            "fieldname": "consultant",
+            "fieldtype": "Link",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Consultant",
+            "options": "User",
+            "reqd": 1
+        },
+        {
+            "fieldname": "consultant_name",
+            "fieldtype": "Data",
+            "label": "Consultant Name",
+            "read_only": 1,
+            "fetch_from": "consultant.full_name"
+        },
+        {
+            "fieldname": "column_break_1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "month",
+            "fieldtype": "Date",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Month",
+            "reqd": 1
+        },
+        {
+            "fieldname": "period_start",
+            "fieldtype": "Date",
+            "label": "Period Start",
+            "read_only": 1
+        },
+        {
+            "fieldname": "period_end",
+            "fieldtype": "Date",
+            "label": "Period End",
+            "read_only": 1
+        },
+        {
+            "fieldname": "onboarding_metrics_section",
+            "fieldtype": "Section Break",
+            "label": "Onboarding Metrics"
+        },
+        {
+            "default": "0",
+            "fieldname": "active_onboardings",
+            "fieldtype": "Int",
+            "in_list_view": 1,
+            "label": "Active Onboardings",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "completed_onboardings",
+            "fieldtype": "Int",
+            "in_list_view": 1,
+            "label": "Completed Onboardings",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_2",
+            "fieldtype": "Column Break"
+        },
+        {
+            "default": "0",
+            "fieldname": "average_onboarding_days",
+            "fieldtype": "Float",
+            "label": "Avg Onboarding Days",
+            "precision": "1",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "onboardings_on_track",
+            "fieldtype": "Int",
+            "label": "On Track (Green)",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "onboardings_delayed",
+            "fieldtype": "Int",
+            "label": "Delayed (Yellow/Red)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "ticket_metrics_section",
+            "fieldtype": "Section Break",
+            "label": "Support Ticket Metrics"
+        },
+        {
+            "default": "0",
+            "fieldname": "tickets_assigned",
+            "fieldtype": "Int",
+            "label": "Tickets Assigned",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "tickets_resolved",
+            "fieldtype": "Int",
+            "in_list_view": 1,
+            "label": "Tickets Resolved",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_3",
+            "fieldtype": "Column Break"
+        },
+        {
+            "default": "0",
+            "fieldname": "average_ticket_resolution_hours",
+            "fieldtype": "Float",
+            "label": "Avg Resolution Time (Hours)",
+            "precision": "1",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "sla_compliance_rate",
+            "fieldtype": "Percent",
+            "label": "SLA Compliance Rate",
+            "read_only": 1
+        },
+        {
+            "fieldname": "satisfaction_section",
+            "fieldtype": "Section Break",
+            "label": "Customer Satisfaction"
+        },
+        {
+            "default": "0",
+            "fieldname": "customer_satisfaction_score",
+            "fieldtype": "Float",
+            "label": "Satisfaction Score (1-5)",
+            "precision": "2",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "total_ratings_received",
+            "fieldtype": "Int",
+            "label": "Total Ratings Received",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_4",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "performance_rating",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "label": "Performance Rating",
+            "options": "\nExcellent\nGood\nNeeds Improvement",
+            "read_only": 1
+        },
+        {
+            "fieldname": "performance_notes",
+            "fieldtype": "Small Text",
+            "label": "Performance Notes"
+        }
+    ],
+    "index_web_pages_for_search": 1,
+    "links": [],
+    "modified": "2024-01-01 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "Onboarding Manager",
+    "name": "Consultant Performance",
+    "naming_rule": "Expression",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "Onboarding Consultant",
+            "share": 1
+        },
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "Onboarding Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1
+}
